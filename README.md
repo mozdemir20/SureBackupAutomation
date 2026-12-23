@@ -6,28 +6,27 @@
 
 Rotational SureBackup verification for VMware, on top of Veeam Backup & Replication.
 
-Veeam's SureBackup proves a backup is actually recoverable by booting the VM in an isolated
-Virtual Lab and running heartbeat, ping and application tests. Almost nobody runs it across a
-whole estate, for two reasons:
+Veeam SureBackup boots a VM from its backup in an isolated Virtual Lab and checks that it works, with
+heartbeat, ping and application tests. This tool builds on it and helps you use it across a whole
+environment, a few VMs a day.
 
-- one nightly job covering every VM is far too expensive in host memory, CPU and lab cache;
-- Veeam's own answer, `ProcessRandomMachines` + `RandomMachinesMaxCount`, **re-rolls the dice on
-  every run**. It offers no coverage guarantee at all, so the same machines get verified over and
-  over while others are never touched.
+Every day it picks the next VMs from those that have not been tested in this cycle, usually a calendar
+month. SureBackup tests them in a Virtual Lab with enough free resources, and the tool records the
+results. The next run continues with the VMs that are left. When every VM has had its turn, a new
+round begins, or the runs rest until the next cycle if you choose that.
 
-This tool replaces the dice roll with a **sweep**. Each night it draws `quota` VMs *from the pool
-of machines not yet verified this cycle*, boots them in the best-suited lab, runs the tests you
-chose, tears them down, and records the outcome. Over a calendar month every protected VM is
-verified exactly once, at a flat and predictable nightly cost. When the pool empties before the
-month ends, a new round begins (or the runs rest until the next cycle, if you choose that).
+SureBackup can also test a random selection of VMs on each run, and Veeam ONE reports on the results.
+In many environments that is all you need. This tool is for when you want to follow a list and see how
+far you are.
 
-On top of the rotation it gives you what the Veeam console does not: estate-wide coverage
-tracking, per-VM verification history, capacity-aware placement across multiple Virtual Labs, a
-daily digest e-mail, a monthly compliance report e-mailed on the day and time you choose, and a
-self-contained diagnostic bundle for support.
+What it adds:
 
-The question an operator can finally answer: **when was this VM last verified restorable, and what
-were the results?** — for every VM, without hand-building SureBackup jobs.
+- the progress of the cycle, and the test history of every VM
+- a choice between several Virtual Labs, based on their free resources
+- a list of the VMs that cannot be tested, with the reason
+- an e-mail after each run, and a monthly report on the day and time you choose
+
+It answers one question for every VM: **when was it last tested, and what was the result?**
 
 ![Dashboard: progress of the cycle, the next run, and when each machine was last verified](docs/images/dashboard.png)
 
