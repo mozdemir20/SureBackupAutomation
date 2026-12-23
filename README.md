@@ -23,6 +23,8 @@ What it adds:
 
 - the progress of the cycle, and the test history of every VM
 - a choice between several Virtual Labs, based on their free resources
+- lab networks set up automatically: before each VM, the Virtual Lab is mapped to the networks that VM
+  uses, so there is no need to map every VLAN by hand ([how it works](#dynamic-networks))
 - a list of the VMs that cannot be tested, with the reason
 - an e-mail after each run, and a monthly report on the day and time you choose
 
