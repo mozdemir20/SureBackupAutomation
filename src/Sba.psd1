@@ -1,6 +1,6 @@
 @{
     RootModule        = 'Sba.psm1'
-    ModuleVersion     = '1.8.4'
+    ModuleVersion     = '1.8.5'
     GUID              = '7d1f4a52-9c3e-4b16-8f0a-6c2e5d84b311'
     Author            = 'Mehmet Ozdemir'
     Description       = 'SureBackupAutomation - rotational SureBackup verification for VMware. Sweeps every protected VM through a Virtual Lab exactly once per cycle instead of re-rolling Veeam''s random VM selection, with coverage tracking, per-VM history, capacity-aware lab placement, daily digest e-mail and a support diagnostic bundle.'

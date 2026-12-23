@@ -3,10 +3,10 @@
 ; Build with:
 ;   .\build\Build-Installer.ps1
 ; or directly:
-;   ISCC.exe /DAppVersion=1.8.4 build\installer.iss
+;   ISCC.exe /DAppVersion=1.8.5 build\installer.iss
 ;
 ; Unattended rollout:
-;   SureBackupAutomationSetup-1.8.4.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /PORT=8090
+;   SureBackupAutomationSetup-1.8.5.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /PORT=8090
 ;   (stops at "a verification run is in progress" unless /STOPRUN=yes is added)
 ;
 ; Unattended removal, discarding the verification history as well:
@@ -20,7 +20,7 @@
 ; Only a fallback for a hand-run ISCC. Build-Installer.ps1 always passes
 ; /DAppVersion read from src\Sba.psd1, which is the single source of truth.
 #ifndef AppVersion
-  #define AppVersion "1.8.4"
+  #define AppVersion "1.8.5"
 #endif
 
 [Setup]

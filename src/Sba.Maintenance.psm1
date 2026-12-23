@@ -258,8 +258,8 @@ function Get-SbaHealthCheck {
             & $add 'Veeam cmdlets' $true ('answering, {0} virtual lab(s)' -f @($labs).Count)
         } else {
             & $add 'Veeam cmdlets' $false $why `
-                ('The Veeam cmdlets do not answer in this process, and connecting again did not help. Restart the ' +
-                 'SureBackupAutomation service; if that does not help either, check that the Veeam Backup Service is running.')
+                ('The Veeam cmdlets do not answer in this process, and connecting again did not help. Stop ' +
+                 'SureBackupAutomation and start it again; if that does not help either, check that the Veeam Backup Service is running.')
         }
     }
 

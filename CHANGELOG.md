@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.8.5 — 2026-12-23
+
+- A broken connection to Veeam is made again. From one moment on, every Veeam call of a run or of the console could fail with "The request failed due to an internal error." until it was started again, and a run then waited to the end of its window. The connection is now made again by itself, at most once a minute, and a call that only reads is repeated.
+- A lab whose verification cannot be read for 30 minutes is given up, and the other labs go on. Its machine is not verified and the ones queued behind it are not attempted; each says so.
+- The health check on [System & Diagnostics](#system) has a "Veeam cmdlets" row. It makes one real call to Veeam, and says when the connection had to be made again.
+- A machine that did not boot in time says when the limit looks too short: what VMware Tools showed shortly before the limit, and the Boot time to try in its Tests window.
+- A YARA scan's steps are in the step log, volume by volume. When the rule matches, the reason says so, what Veeam did about it (marked the restore point Infected, or only warned because of the rule's tag), and where the matching files are listed.
+- A malware scan that finds a threat says so, names Veeam Threat Hunter when that was the engine, and says where the files and the names of the threats are listed. It used to say only "Scanning for viruses".
+- Fix: a machine in more than one backup job could be recorded with the time of a newer restore point in the other job than the one verified.
+- Fix: scan and ping details could include lines of an earlier verification from the same Veeam log.
+- Fix: the days of the calendar in Settings > Rotation > Open calendar had lost their layout in 1.8.2.
+- The license is the MIT license now; LICENSE.txt and THIRD-PARTY-NOTICES.txt are in the installation folder.
+
 ## 1.8.4 — 2026-11-25
 
 - A lab that cannot work is not used, and says why ([Virtual Labs](#labs), [Alerts](#alerts)): its ESXi host is in maintenance mode, or its proxy appliance is on another host than the lab's own, in which case Veeam answers every change of the lab with "Unable to set virtual lab. No configuration provided". Such a host is empty and idle, so it used to be the first choice. Both are read with the inventory refresh, the maintenance mode again before each machine; the lab is used again by itself once it is in order.
