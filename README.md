@@ -29,6 +29,32 @@ self-contained diagnostic bundle for support.
 The question an operator can finally answer: **when was this VM last verified restorable, and what
 were the results?** — for every VM, without hand-building SureBackup jobs.
 
+![Dashboard: progress of the cycle, the next run, and when each machine was last verified](docs/images/dashboard.png)
+
+*The figures are from a real environment; every name is an example.*
+
+---
+
+## Screenshots
+
+**A run in progress.** Each machine's steps as they happen in the lab, and the tests it has passed.
+
+![A verification run in progress](docs/images/live.png)
+
+**Virtual Machines.** When each machine was last verified, from which restore point, and how far the tests went.
+
+![The list of virtual machines](docs/images/vms.png)
+
+**History.** Every run in a table, or a month at a glance with one square per machine.
+
+![History as a table](docs/images/history-list.png)
+
+![History as a calendar](docs/images/history.png)
+
+**Monthly report.** Coverage, findings and results, as a PDF, slides or an e-mail.
+
+![The first page of the monthly report](docs/images/report.png)
+
 ---
 
 ## Requirements
