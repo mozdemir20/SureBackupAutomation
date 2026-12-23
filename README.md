@@ -111,15 +111,52 @@ Three independent reasons, each verified on this build:
 
 ## Install
 
+**Before you start**, on the backup server:
+
+- Veeam Backup & Replication 13 or later. Setup refuses version 12.
+- [PowerShell 7](https://aka.ms/powershell). It installs beside Windows PowerShell and changes nothing about it.
+- At least one **advanced** Virtual Lab, created in the Veeam console. The tool uses labs, it does not build them.
+- An account for Veeam, and one with read access to each vCenter.
+- Local administrator rights, for Setup only.
+
+**Then:**
+
+1. Download `SureBackupAutomationSetup-<version>.exe` from the
+   [latest release](../../releases/latest), under **Assets**. The "Source code" files there are not
+   needed.
+2. Copy it to the backup server, which needs no internet access. To check that the file arrived
+   intact, compare its hash with the SHA-256 on the release page:
+
+   ```powershell
+   Get-FileHash .\SureBackupAutomationSetup-<version>.exe -Algorithm SHA256
+   ```
+
+3. Run it. **The installer is not digitally signed**, so Windows shows an unknown publisher, and
+   SmartScreen may stop it: choose **More info**, then **Run anyway**. Where policy blocks unsigned
+   programs, ask your security team first.
+4. Accept the defaults, or choose another port than 8090 if it is taken.
+5. The console opens at `http://localhost:8090/`, on the server itself. Later, open it from the Start
+   menu. Create the first administrator there and follow the checklist below, up to the dry run.
+
+Nothing boots until you start a run or create the schedule yourself. Setup only adds a background
+task that keeps the inventory current.
+
+[build/INSTALL.md](build/INSTALL.md) has every step in detail, what the tool creates in Veeam,
+uninstalling and troubleshooting.
+
+**To update**, run the newer installer. Settings, passwords and history are kept.
+
+<details>
+<summary>Run from the source instead</summary>
+
 ```powershell
-# From the project directory
+# From the project directory, on the backup server
 pwsh -File .\Start-SbaServer.ps1
 ```
 
-It opens `http://localhost:8090/`. For a packaged install, `build\Build-Installer.ps1` produces
-an Inno Setup executable that installs to `C:\Program Files\SureBackupAutomation\`, creates a
-writable `data\` subdirectory, reserves the URL so the listener binds without elevation, and adds
-Start-menu shortcuts.
+`build\Build-Installer.ps1` builds the installer; it needs Inno Setup 6.
+
+</details>
 
 ### First-run checklist
 

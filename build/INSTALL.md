@@ -302,7 +302,11 @@ comes round again on the next cycle.
 **Everything looks wrong and you need support**
 **System → Download diagnostic bundle**. It contains the health check, the
 sanitized configuration, database summaries, the logs with credentials
-redacted, and a generated `ANALYSIS.md` triage. Send that one zip.
+redacted, and a generated `ANALYSIS.md` triage.
+
+It holds no passwords, but it does hold the names of your machines, labs, jobs
+and hosts. Do not attach it to a public GitHub issue: quote the lines that
+matter, with names changed.
 
 ## Air-gapped verification
 
