@@ -1,0 +1,202 @@
+/* ===========================================================================
+   SureBackupAutomation -- design tokens (Swiss, 2026-09-30)
+
+   Every colour, font, radius and rule weight the console uses is declared
+   here and nowhere else; styles.css only reads these names. There is no build
+   step, so a change here is live on the next reload.
+
+   The style in one line: strict grid, black ink on cool paper, hairlines, a
+   2px black rule under every header, square corners, and ONE signal colour
+   spent only on things that need attention.
+
+   - Ink (--accent) is black, not a hue. Active navigation, the primary button,
+     links and selected states are all ink, so colour never has to mean
+     "you are here".
+   - Signal orange is the warning. Failure keeps its own red: an operator must
+     tell "look at this" from "this backup did not boot" without reading.
+   - Passed is a dark, quiet green -- present in dots and counts so a clean
+     night can be confirmed at a glance, never used as a fill behind text.
+   - No shadows and no rounded corners anywhere. Depth is a 1px line.
+=========================================================================== */
+
+/* Space Grotesk (variable 300-700) and IBM Plex Mono, both SIL OFL 1.1,
+   shipped in vendor/fonts. Local files, not a web font service: the console
+   runs on backup servers with no internet access. Two subsets each; the second
+   covers Turkish and the rest of Latin Extended. */
+@font-face {
+  font-family: 'Space Grotesk'; font-style: normal; font-weight: 300 700; font-display: swap;
+  src: url('vendor/fonts/space-grotesk-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Space Grotesk'; font-style: normal; font-weight: 300 700; font-display: swap;
+  src: url('vendor/fonts/space-grotesk-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('vendor/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('vendor/fonts/ibm-plex-mono-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap;
+  src: url('vendor/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap;
+  src: url('vendor/fonts/ibm-plex-mono-latin-ext-500-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 600; font-display: swap;
+  src: url('vendor/fonts/ibm-plex-mono-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 600; font-display: swap;
+  src: url('vendor/fonts/ibm-plex-mono-latin-ext-600-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  /* --- type --- */
+  --font-sans: 'Space Grotesk', "Segoe UI", sans-serif;
+  --font-mono: 'IBM Plex Mono', Consolas, monospace;
+  --track-num: -.03em;          /* large numbers: tight, the Swiss way */
+
+  /* --- paper and ink --- */
+  --base:        #F2F3F5;       /* page */
+  --surface:     #FFFFFF;       /* panels */
+  --surface-2:   #F7F8F9;       /* hover, inset areas */
+  --surface-3:   #E6E8EC;       /* tracks, empty bars */
+  --border:      #CFD2D8;       /* the line */
+  --border-soft: #E1E3E7;       /* rows inside a panel */
+  --fg:          #111111;
+  --muted:       #4B4F57;
+  --faint:       #80848D;
+
+  --accent:      #111111;       /* ink: selection, primary action, links */
+  --accent-2:    #000000;
+  --accent-soft: rgba(17, 17, 17, .07);
+  --accent-ink:  #FFFFFF;       /* text on filled ink */
+
+  --rule:        #111111;       /* the 2px rule under headers */
+  --rule-w:      2px;
+
+  /* --- status --- */
+  --signal: #E8590C;
+  --ok:   #23774A;
+  --warn: var(--signal);
+  --crit: #C8231F;
+  --info: #5A6170;              /* neutral slate: informational, never a verdict */
+  --idle: #8A8E97;
+
+  --ok-soft:   rgba(35, 119, 74, .10);
+  --warn-soft: rgba(232, 89, 12, .11);
+  --crit-soft: rgba(200, 35, 31, .09);
+  --info-soft: rgba(90, 97, 112, .10);
+  --idle-soft: rgba(138, 142, 151, .14);
+
+  /* Chart fills touch each other, so the chart amber steps towards yellow:
+     signal orange against failure red is too close for a red-green colourblind
+     reader. Badges never touch and keep the signal hue. */
+  --chart-ok:   #23774A;
+  --chart-warn: #E9A100;
+  --chart-crit: #C8231F;
+  --chart-idle: #B4B8C0;
+
+  /* The mark, the sidebar group markers and the old spectrum all resolve to
+     ink: in this style there is no decorative colour to hand out. */
+  --spec-1: #111111; --spec-2: #111111; --spec-3: #111111;
+  --spec-4: #111111; --spec-5: #111111; --spec-6: #111111;
+  --brand-1: #111111; --brand-2: #111111; --brand-3: #111111;
+
+  --code-bg: #F7F8F9;
+
+  /* --- shape --- */
+  --radius:    0;
+  --radius-sm: 0;
+  --shadow:    none;
+  --ring:      0 0 0 2px var(--fg);
+}
+
+.theme-dark {
+  --base:        #0F1012;
+  --surface:     #17181B;
+  --surface-2:   #1D1F23;
+  --surface-3:   #282A30;
+  --border:      #3A3D44;
+  --border-soft: #2A2C31;
+  --fg:          #F2F3F5;
+  --muted:       #B3B6BD;
+  --faint:       #7F838C;
+
+  --accent:      #F2F3F5;
+  --accent-2:    #FFFFFF;
+  --accent-soft: rgba(242, 243, 245, .10);
+  --accent-ink:  #111111;
+
+  --rule:        #F2F3F5;
+
+  --signal: #FF7A33;
+  --ok:   #4CC38A;
+  --warn: var(--signal);
+  --crit: #FF5A4E;
+  --info: #9AA3B2;
+  --idle: #868A93;
+
+  --ok-soft:   rgba(76, 195, 138, .14);
+  --warn-soft: rgba(255, 122, 51, .15);
+  --crit-soft: rgba(255, 90, 78, .15);
+  --info-soft: rgba(154, 163, 178, .14);
+  --idle-soft: rgba(134, 138, 147, .16);
+
+  --chart-ok:   #4CC38A;
+  --chart-warn: #F5C04A;
+  --chart-crit: #FF5A4E;
+  --chart-idle: #6C7079;
+
+  --spec-1: #F2F3F5; --spec-2: #F2F3F5; --spec-3: #F2F3F5;
+  --spec-4: #F2F3F5; --spec-5: #F2F3F5; --spec-6: #F2F3F5;
+  --brand-1: #F2F3F5; --brand-2: #F2F3F5; --brand-3: #F2F3F5;
+
+  --code-bg: #121316;
+  --ring: 0 0 0 2px var(--fg);
+}
+
+/* ---- Accent colours (2026-09-30) ----------------------------------------------
+   Chosen per user in the account menu (app_user.theme), applied as
+   body[data-accent]. Petrol is the default (24/11/2026; Ink, above, before). An accent recolours only
+   what ink marks as "yours": the current page, the primary button, links,
+   the selected tab or segment, the coverage ring and the mark. The rules,
+   the text and every status colour stay put, so no accent can be mistaken
+   for a verdict -- which is also why there is no red or orange one.
+   Six since 24/11/2026: ink, four hues well apart on the wheel, of much the
+   same depth (Copper and Slate were dropped), and Veeam's green, asked for.
+   White on each reads at 5:1 or better, and so does each on paper. Veeam's
+   own green (#00B336) reads at 2.8:1 there, so it is the mark's, the swatch's
+   and the primary button's (with dark text); words and lines are its deep tone.
+
+   The dark block is more specific (.theme-dark plus the attribute), so each
+   accent sets its dark values again there. */
+body[data-accent="petrol"] { --accent: #067190; --accent-2: #015872; --accent-soft: rgba(6, 113, 144, .09); --accent-ink: #FFFFFF; }
+body[data-accent="cobalt"] { --accent: #093EDA; --accent-2: #001EBC; --accent-soft: rgba(9, 62, 218, .09); --accent-ink: #FFFFFF; }
+body[data-accent="iris"] { --accent: #7432D1; --accent-2: #5E07B6; --accent-soft: rgba(116, 50, 209, .09); --accent-ink: #FFFFFF; }
+body[data-accent="plum"] { --accent: #98116F; --accent-2: #770155; --accent-soft: rgba(152, 17, 111, .09); --accent-ink: #FFFFFF; }
+body[data-accent="veeam"] { --accent: #007A27; --accent-2: #005E1E; --accent-soft: rgba(0, 179, 54, .12); --accent-ink: #FFFFFF; }
+
+body.theme-dark[data-accent="petrol"] { --accent: #52C0E9; --accent-2: #88D3F2; --accent-soft: rgba(82, 192, 233, .16); --accent-ink: #001924; }
+body.theme-dark[data-accent="cobalt"] { --accent: #719EFE; --accent-2: #93B7FE; --accent-soft: rgba(113, 158, 254, .16); --accent-ink: #0A152C; }
+body.theme-dark[data-accent="iris"] { --accent: #B397F9; --accent-2: #C7B3FD; --accent-soft: rgba(179, 151, 249, .16); --accent-ink: #18102A; }
+body.theme-dark[data-accent="plum"] { --accent: #ED8CC5; --accent-2: #F7ADD6; --accent-soft: rgba(237, 140, 197, .16); --accent-ink: #250B1B; }
+body.theme-dark[data-accent="veeam"] { --accent: #00B336; --accent-2: #2BCB5B; --accent-soft: rgba(0, 179, 54, .18); --accent-ink: #03210C; }
+
+/* The mark follows the accent. */
+body[data-accent] { --brand-1: var(--accent); --brand-2: var(--accent); --brand-3: var(--accent); }
+body[data-accent="veeam"] { --brand-1: #00B336; --brand-2: #00B336; --brand-3: #00B336; }

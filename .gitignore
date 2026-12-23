@@ -1,0 +1,9 @@
+# Runtime data: the database, its backups, logs and config.json (credentials).
+data/
+config.json
+# Built installers.
+build/dist/
+# Local tooling and notes.
+.claude/
+CLAUDE.md
+*.tmp

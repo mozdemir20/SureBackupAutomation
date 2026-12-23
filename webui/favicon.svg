@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <!-- The console's mark: six of eight ring segments swept, two still to go,
+       and the tick. Ink on a light tab strip, paper on a dark one. The console
+       swaps this for a copy in the viewer's accent colour once it loads
+       (app.js, applyAccent). -->
+  <style>
+    .m { stroke: #111111; } .p { stroke: #CFD2D8; }
+    @media (prefers-color-scheme: dark) { .m { stroke: #F2F3F5; } .p { stroke: #5A5D64; } }
+  </style>
+  <g fill="none" stroke-width="5.2" stroke-linecap="round">
+    <path class="m" d="M19.03 7.74 A 17.0 17.0 0 0 1 28.97 7.74"/>
+    <path class="m" d="M31.98 8.99 A 17.0 17.0 0 0 1 39.01 16.02"/>
+    <path class="m" d="M40.26 19.03 A 17.0 17.0 0 0 1 40.26 28.97"/>
+    <path class="m" d="M39.01 31.98 A 17.0 17.0 0 0 1 31.98 39.01"/>
+    <path class="m" d="M28.97 40.26 A 17.0 17.0 0 0 1 19.03 40.26"/>
+    <path class="m" d="M16.02 39.01 A 17.0 17.0 0 0 1 8.99 31.98"/>
+    <path class="p" d="M7.74 28.97 A 17.0 17.0 0 0 1 7.74 19.03"/>
+    <path class="p" d="M8.99 16.02 A 17.0 17.0 0 0 1 16.02 8.99"/>
+  </g>
+  <path class="m" d="M16.4 24.7 L21.6 29.9 L32.3 17.7" fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

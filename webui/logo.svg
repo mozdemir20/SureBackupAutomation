@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="SureBackupAutomation">
+  <defs><linearGradient id="sbaMark" x1="5" y1="4" x2="43" y2="44" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5847d6"/><stop offset=".52" stop-color="#8b5cf6"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs>
+  <path d="M19.03 7.74 A 17.0 17.0 0 0 1 28.97 7.74" fill="none" stroke="url(#sbaMark)" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M31.98 8.99 A 17.0 17.0 0 0 1 39.01 16.02" fill="none" stroke="url(#sbaMark)" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M40.26 19.03 A 17.0 17.0 0 0 1 40.26 28.97" fill="none" stroke="url(#sbaMark)" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M39.01 31.98 A 17.0 17.0 0 0 1 31.98 39.01" fill="none" stroke="url(#sbaMark)" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M28.97 40.26 A 17.0 17.0 0 0 1 19.03 40.26" fill="none" stroke="url(#sbaMark)" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M16.02 39.01 A 17.0 17.0 0 0 1 8.99 31.98" fill="none" stroke="url(#sbaMark)" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M7.74 28.97 A 17.0 17.0 0 0 1 7.74 19.03" fill="none" stroke="#d7dbef" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M8.99 16.02 A 17.0 17.0 0 0 1 16.02 8.99" fill="none" stroke="#d7dbef" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M16.4 24.7 L21.6 29.9 L32.3 17.7" fill="none" stroke="url(#sbaMark)" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

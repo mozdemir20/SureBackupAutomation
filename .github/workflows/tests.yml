@@ -1,0 +1,15 @@
+name: Tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the tests (no Veeam server needed)
+        shell: pwsh
+        run: pwsh -NoProfile -File tests\Invoke-SbaTests.ps1

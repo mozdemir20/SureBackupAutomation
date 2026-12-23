@@ -1,0 +1,39 @@
+{
+  "server": {
+    "host": "localhost",
+    "port": 8090,
+    "autoOpen": true
+  },
+  "vbr": {
+    "baseUrl": "https://localhost:9419",
+    "apiVersion": "1.3-rev1",
+    "username": "",
+    "skipCertCheck": true
+  },
+  "vcenters": [
+    {
+      "host": "",
+      "username": "",
+      "skipCertCheck": true
+    }
+  ],
+  "smtp": {
+    "host": "",
+    "port": 25,
+    "useSsl": false,
+    "authRequired": false,
+    "username": "",
+    "from": "",
+    "to": [],
+    "cc": []
+  },
+  "logging": {
+    "maxFileSizeMB": 25,
+    "maxArchiveCount": 10,
+    "minLevel": "INFO"
+  },
+  "run": {
+    "time": "22:00",
+    "maxDurationMinutes": 240
+  }
+}

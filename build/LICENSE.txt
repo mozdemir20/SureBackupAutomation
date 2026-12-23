@@ -1,0 +1,45 @@
+SureBackupAutomation
+
+MIT License
+
+Copyright (c) 2026 Mehmet Ozdemir
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+SureBackupAutomation drives Veeam Backup & Replication. It is NOT an official
+Veeam product. It is intended for use against your own VBR deployment.
+
+WHAT THIS SOFTWARE DOES TO YOUR ENVIRONMENT
+
+It creates and rewrites, in VBR, one application group and one SureBackup job
+per virtual lab, both named with the configured prefix (default
+"SureBackupAutomation <machine> @ <lab>" for the job, which is renamed before
+each machine, and "SureBackupAutomation - <lab>" for the application group).
+Objects carrying that prefix, and marked with this tool's description, are
+owned by this tool and are overwritten before every machine it verifies. Your
+own SureBackup jobs, application groups and virtual labs are never modified.
+
+Verification boots copies of your machines from their backups inside an
+isolated Virtual Lab. Production machines are never started, stopped or
+altered, and no backup data is written to. Verification does consume host CPU,
+memory and lab cache for the duration of a run, which is why the tool places
+machines against explicit per-lab budgets.
+
+Bundled third-party libraries and fonts keep their own licenses; see
+THIRD-PARTY-NOTICES.txt in the installation folder.
