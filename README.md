@@ -4,28 +4,25 @@
 > Support cannot help with it. It is provided as is, under the [MIT license](LICENSE). Try it in a test
 > environment first.
 
-Rotational SureBackup verification for VMware, on top of Veeam Backup & Replication.
+SureBackupAutomation runs Veeam SureBackup tests for your VMware VMs in rotation, a few VMs a day, and
+keeps the result of every test. It works on top of Veeam Backup & Replication and has its own web
+console.
 
-Veeam SureBackup boots a VM from its backup in an isolated Virtual Lab and checks that it works, with
-heartbeat, ping and application tests. This tool builds on it and helps you use it across a whole
-environment, a few VMs a day.
+SureBackup boots a VM from its backup in an isolated Virtual Lab and checks it with heartbeat, ping and
+application tests. SureBackupAutomation plans those tests across the whole environment: every day it
+picks the next VMs from those not yet tested in the current cycle, usually a calendar month, chooses a
+Virtual Lab with enough free resources, starts the SureBackup job and records the result. The next run
+continues with the VMs that are left. When every VM has had its turn, a new round begins, or the runs
+rest until the next cycle if you choose that.
 
-Every day it picks the next VMs from those that have not been tested in this cycle, usually a calendar
-month. SureBackup tests them in a Virtual Lab with enough free resources, and the tool records the
-results. The next run continues with the VMs that are left. When every VM has had its turn, a new
-round begins, or the runs rest until the next cycle if you choose that.
-
-SureBackup can also test a random selection of VMs on each run, and Veeam ONE reports on the results.
-In many environments that is all you need. This tool is for when you want to follow a list and see how
-far you are.
-
-What it adds:
+What you get:
 
 - the progress of the cycle, and the test history of every VM
-- a choice between several Virtual Labs, based on their free resources
+- VMs spread over several Virtual Labs, based on their free resources
 - lab networks set up automatically: before each VM, the Virtual Lab is mapped to the networks that VM
-  uses, so there is no need to map every VLAN by hand ([how it works](#dynamic-networks))
-- a list of the VMs that cannot be tested, with the reason
+  uses ([how it works](#dynamic-networks))
+- application tests by role, and the machines a VM depends on started before it
+- a list of the VMs that could not be tested, with the reason
 - an e-mail after each run, and a monthly report on the day and time you choose
 
 It answers one question for every VM: **when was it last tested, and what was the result?**
@@ -189,7 +186,7 @@ the same list, for reading before the console is up.
 
 ## How it works
 
-### Three data sources, because no single API has everything
+### Three data sources
 
 | Source | Provides |
 |---|---|
@@ -197,70 +194,39 @@ the same list, for reading before the console is up.
 | **vCenter REST API** | vCPU, memory, power state, host and datastore topology |
 | **Veeam PowerShell** | virtual labs, SureBackup jobs, sessions, per-VM results, step logs — and everything in the first row, when REST cannot answer |
 
-REST is used wherever it is actually capable. The PowerShell dependency is not a preference — the
-VBR REST API v1.3-rev1 has **zero** representation of a Virtual Lab, an Application Group or a
-classic SureBackup job, rejects `SureBackup` as an `EJobType` with HTTP 400, and does not even
-expose SureBackup *sessions* (`?typeFilter=SureBackup` returns `total: 0` while
-`Get-VBRSureBackupSession` returns 50 real sessions on the same server).
+REST is used for inventory data. Virtual Labs, application groups, SureBackup jobs and their sessions
+are managed through the Veeam PowerShell module, which is where Veeam provides them (checked against
+VBR REST API v1.3-rev1).
 
-#### The REST API needs an Enterprise Plus or VUL licence — and the tool works without one
+#### With or without the REST API
 
-On any lesser edition VBR accepts the login, answers `/api/v1/serverInfo`, and returns
-HTTP 400 *"License restrictions apply."* to **every endpoint that carries data**. Nothing
-about that looks like a licence problem: the connection test passes, the credentials and
-port are right, and only the calls with data in them come back refused.
+The data endpoints of the VBR REST API need an Enterprise Plus or VUL licence. On other editions they
+answer HTTP 400 *"License restrictions apply."*, while the login and `/api/v1/serverInfo` still work.
+The tool works on both: it probes a data endpoint, uses REST when it answers, and otherwise reads
+protected machines, restore points, sizing, vCenter discovery and the SMTP defaults through the local
+Veeam PowerShell module. When the licence is the reason, the log and the
+System page (**VBR REST data access**) say so.
 
-So protected machines, restore points, sizing, vCenter discovery and the SMTP defaults all
-have a second route through the local Veeam PowerShell module, which no edition restricts.
-The tool probes a real data endpoint, uses REST when it answers, and falls back otherwise —
-naming the licence once in the log and once on the System page, where **VBR REST data
-access** is a check of its own. `serverInfo` answering proves the service is up and nothing
-more.
-
-The PowerShell route is not a degraded one. `COib.AuxData` carries the MoRef, the owning
-vCenter, the disk capacity and the vCPU count on the restore point itself — one call per
-backup chain rather than two per machine, and vCPU appears nowhere in the 332-path REST
-spec. The single thing REST does better is bootability: it states outright whether
-`StartViVMInstantRecovery` is allowed, where the PowerShell route has to exclude corrupted,
-inconsistent and archive-tier-only restore points by name. That is why REST is still
-preferred when it works.
+On the PowerShell route, `COib.AuxData` carries the MoRef, the owning vCenter, the disk capacity and
+the vCPU count on the restore point itself, so one call per backup chain is enough. REST is preferred
+when available because it states directly whether `StartViVMInstantRecovery` is allowed; the PowerShell
+route works that out by excluding corrupted, inconsistent and archive-tier-only restore points.
 
 `Get-VBRInstalledLicense` on the backup server shows the edition in force, and the
 diagnostic bundle records it.
 
 ### The key mechanism
 
-A classic SureBackup job has no `-VM` parameter: its verified machines come either from an
-**Application Group** or from **linked backup jobs**. Getting arbitrary per-run selection out of
-that is the whole problem, and the two routes are not equivalent.
-
-**Linked jobs cannot express a subset.** `New-VBRSureBackupLinkedJob -VM` looks like it can; it
-cannot. That parameter carries per-VM *overrides* — role, test script, startup options,
-credentials — and does not affect membership. Membership is decided by `-Exclude` on
-`New-VBRSureBackupVM`, so a linked job means "this whole backup job, minus what I exclude". Three
-things go wrong with that, all measured on a real estate rather than reasoned about:
-
-- it cannot name a subset of a job that selects by **tag**, folder or cluster. `Get-VBRJobObject`
-  returns the container, so there is no per-machine object to exclude and those machines are
-  simply never verifiable;
-- it cannot exclude a machine that left the backup job but stayed in the **backup**. The exclusion
-  is accepted, stored, and reads back `IsExcluded = True` — and Veeam boots the machine anyway.
-  A quota of one booted two machines, the second from a six-month-old restore point;
-- it scales with the **estate**, not the selection: verifying three machines out of a 500-machine
-  backup job meant building 497 exclusion objects, one Veeam call each, every run.
-
-**So membership is an application group**, built from `New-VBRSureBackupVM -RestorePoint` — one
-call per selected machine, naming the exact restore point the inventory recorded, whatever
-container the backup job used to pick it up. None of the three failures above can occur, because
-nothing is excluded from anything.
+A SureBackup job takes its machines from an **application group** or from **linked backup jobs**. Linked
+jobs verify the machines of a whole backup job. This tool picks individual machines for each run, so it
+uses an application group, built from `New-VBRSureBackupVM -RestorePoint`: one call per selected
+machine, naming the exact restore point the inventory recorded. The work grows with the number of
+machines selected, not with the size of the backup job.
 
 **By default the group holds exactly one machine.** An application group is a *dependency chain*: Veeam
-powers its members on in order and, when one fails to come up, abandons the rest — "Application
-group failed to start". Measured on a group of two whose first machine failed its ping test: the
-second never booted, never appeared in the session log, and came back `NotRunning`. On an estate
-with any chronically failing machine, a shared group means one bad machine costs a whole run's
-worth of verification, every run, forever — the rotation keeps re-drawing the machines it never
-got to.
+powers its members on in order, and the later ones start only when the earlier ones are up. That is
+right for machines that need each other. Machines picked by the rotation are independent, so each gets
+its own group, and one that does not start has no effect on the others.
 
 Each selected machine therefore gets the lab's application group to itself and its own SureBackup
 session; a lab works through its queue in series while the labs advance in parallel with each
@@ -306,10 +272,10 @@ Because the name moves, the job is found by its virtual lab plus this tool's des
 by name, and ownership — for the rebuild guard, the end-of-run cleanup and uninstall — is the
 description alone.
 
-Two verification options matter and both default the wrong way for this design:
-`DisableApplicationGroupValidation` and `DisableApplicationGroupMalwareScan` are `$true` by
-default, which would silently skip two of the six tests for every machine — because every machine
-here *is* an application group member. Both are forced off.
+Two options are set explicitly, `DisableApplicationGroupValidation` and
+`DisableApplicationGroupMalwareScan`. Both are `$true` by default; the tool sets them to `$false`, so
+that the backup validation and malware scan chosen in the test profile also run on application group
+members, which every machine here is.
 
 VM identity is always the vSphere MoRef (`vm-124330`), never the name. Names are routinely
 duplicated — in the development environment ten names each mapped to two different MoRefs, because
@@ -318,36 +284,15 @@ with a dead one.
 
 ### Whichever way the backup job picked its VMs
 
-**A backup job's selection style is invisible to this tool.** Tag, folder, cluster, datacenter or a
-hand-picked list of machines — all of them reach the rotation by the same route, and nothing
-branches on which was used. The estate is discovered from `GET /api/v1/backupObjects` intersected
-with vCenter's VM list and keyed on MoRef, and membership is written with
-`New-VBRSureBackupVM -RestorePoint`, naming the exact point the inventory recorded whatever
-container the backup job used to pick that machine up. `Get-VBRJobObject` is never on the critical
-path.
+Backup jobs can select machines by tag, folder, cluster, datacenter or one by one; the rotation treats
+them all the same. The estate is discovered from the protected machines Veeam reports, intersected with
+vCenter's VM list and keyed on MoRef, and each selected machine is added to its application group by
+restore point.
 
-**So there is no second mechanism for customers who do not tag.** It is tempting to keep
-application groups for tag-based estates and fall back to linked jobs where machines were selected
-by hand, on the grounds that only the first of the three failures above is about tags. The other
-two are not:
-
-| | selects by tag, folder or cluster | machines picked one by one |
-|---|---|---|
-| a subset of the job cannot be named | yes | no |
-| a machine that left the job but stayed in the backup cannot be excluded | yes | **yes** |
-| exclusion cost scales with the estate, not with the selection | yes | **yes** |
-
-The orphan failure is in fact *more* likely on a hand-picked job, because that is precisely where a
-machine gets taken out of the job and left behind in the backup. Splitting the design by customer
-would solve one problem in three and reintroduce two.
-
-**The one visible difference is a housekeeping note.** The leftover-backup-members check compares
-`Get-VBRJobObject` against what the backup actually holds, and a container-based job returns a
-single object that matches no member — so every machine in the backup would look like junk.
-Measured 2026-09-10: a healthy three-machine tag-based job was reported as three pieces of leftover
-data. The check now decides whether the comparison can be trusted at all and stays quiet when it
-cannot, so a customer who selects by tag never sees that note while one who picks machines by hand
-does. It is a hygiene finding either way; nothing about verification changes.
+The leftover-backup-members check (machines still in a backup but no longer in its job) compares
+`Get-VBRJobObject` with what the backup holds. It applies to jobs whose machines were picked one by one;
+for a job that selects by container it stays quiet. It is a housekeeping note and does not affect
+verification.
 
 ### Several vCenters
 
@@ -803,10 +748,9 @@ permanently unreachable.
   route to the per-step detail is `[Veeam.Backup.Core.CBackupSession]::Get($id).Logger.GetLog()`.
   It is read best-effort and its absence degrades the History drill-down without affecting any
   recorded result.
-- **`GET /api/v1/jobs` silently drops jobs VBR cannot model** (26 reported, 25 returned on the
-  development server — a Proxmox job). `/api/v1/jobs/states` is used as the authoritative census,
-  and the paging helper logs a warning whenever a collection returns fewer items than its own
-  `pagination.total`.
+- **The job count comes from `/api/v1/jobs/states`.** `GET /api/v1/jobs` does not list every job type
+  (a Proxmox job, for example), and the paging helper logs a warning whenever a collection returns
+  fewer items than its own `pagination.total`.
 - Windows and VMware only. Hyper-V labs are not implemented.
 
 ## Contributing and license
