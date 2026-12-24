@@ -56,7 +56,11 @@ from preparing the lab to cleaning up, with the time and duration of each step.
 
 **Monthly report.** Coverage, findings and results, as a PDF, slides or an e-mail.
 
-![The first page of the monthly report](docs/images/report.png)
+![The monthly report: key figures and coverage](docs/images/report.png)
+
+The report also lists every machine, with the days it was tested and its last verified backup.
+
+![The monthly report: every machine, day by day](docs/images/report-machines.png)
 
 ---
 
