@@ -49,6 +49,11 @@ It answers one question for every VM: **when was it last tested, and what was th
 
 ![History as a calendar](docs/images/history.png)
 
+**Steps of a machine.** Click a run in History, then **View steps**: everything that happened to the machine,
+from preparing the lab to cleaning up, with the time and duration of each step.
+
+![The steps of one machine in a run](docs/images/steps.png)
+
 **Monthly report.** Coverage, findings and results, as a PDF, slides or an e-mail.
 
 ![The first page of the monthly report](docs/images/report.png)
