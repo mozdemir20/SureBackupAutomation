@@ -35,6 +35,10 @@ It answers one question for every VM: **when was it last tested, and what was th
 
 ## Screenshots
 
+**Sign in.** The console has its own accounts, as administrator or read-only.
+
+![The sign-in screen](docs/images/login.png)
+
 **A run in progress.** Each machine's steps as they happen in the lab, and the tests it has passed.
 
 ![A verification run in progress](docs/images/live.png)
