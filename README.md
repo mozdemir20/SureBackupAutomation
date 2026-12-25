@@ -72,35 +72,17 @@ The report also lists every machine, with the days it was tested and its last ve
 | PowerShell | **7.0+** — mandatory, see below |
 | vCenter | any version with the vSphere Automation REST API; several may be configured |
 | Virtual Lab | at least one **advanced** lab (single-host, or multi-host with a VLAN ID reserved for each isolated network), already configured in the Veeam console; its networks are rewritten for each machine (see Dynamic networks) |
-| Runs on | the VBR server, or a host with the VBR console installed — **enforced by Setup**, see below |
+| Runs on | the backup server itself, see below |
 
 Everything else ships with the tool. No npm, no NuGet, no internet access needed at runtime:
 SQLite and Alpine.js are vendored.
 
-### Why it has to run beside the VBR console
+### Why it runs on the backup server
 
-`Veeam.Backup.PowerShell` ships with the console and is a **local** module — there is no remote
-form of it. Since the REST API has no representation of a virtual lab, an application group or a
-SureBackup job, everything this tool actually does is reachable only through that module.
-
-A host that reaches VBR over REST but has no console therefore fails in the most expensive way
-available: the install succeeds, the REST health checks go green against the remote server, and
-the tool then discovers no labs, finds no machine to put in rotation, and never runs. Measured on a
-customer bundle 2026-09-14 — a jump host, PowerShell 7 present, VBR and vCenter REST both
-reachable, and a rotation that could never start. Setup now refuses on such a host rather than
-producing a console that looks healthy and verifies nothing.
-
-**Having the console is still not enough — run this on the backup server.** VBR 13 authenticates
-the console through an identity service whose client keeps its own list of accepted server
-certificates. On a console machine that list starts empty, so the client tries to *prompt* for
-acceptance of the backup server's self-signed certificate; a background process cannot answer, and
-`Connect-VBRServer` fails with `Failed to connect to Identity service`. Measured 2026-09-14 on that
-same host with every port reachable and the gateway answering 200 — it is not a network problem,
-and writing the certificate into the Windows trust store or into Veeam's own certificate store does
-not satisfy it. The acceptance is also per Windows account, so an administrator accepting it
-interactively still leaves a scheduled task running as SYSTEM unable to connect. On the backup
-server the cmdlets reach the local service with no connection step and no prompt, which is why that
-is the supported topology.
+The tool manages Virtual Labs, application groups and SureBackup jobs through the Veeam PowerShell
+module, which is installed with the Veeam console. On the backup server, the module connects without
+a certificate prompt, so scheduled runs work unattended. A separate machine with only the console
+installed is not supported.
 
 ### Why PowerShell 7 is mandatory
 

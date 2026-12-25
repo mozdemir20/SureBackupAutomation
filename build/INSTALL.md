@@ -284,6 +284,10 @@ it; see the reasons above.
 The tool must run where the VBR console is installed, normally the backup
 server itself.
 
+**"Failed to connect to Identity service"**
+The tool is running on a machine other than the backup server. Install it on
+the backup server; see [Where this must be installed](#where-this-must-be-installed).
+
 **The dashboard will not start / port already in use**
 Edit `data\config.json` and change `server.port`, then reserve the new port:
 `netsh http add urlacl url=http://localhost:<port>/ user=BUILTIN\Users`
