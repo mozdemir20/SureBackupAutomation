@@ -70,7 +70,7 @@ The report also lists every machine, with the days it was tested and its last ve
 |---|---|
 | Veeam Backup & Replication | **13 or later**; version 12 is refused |
 | PowerShell | **7.0+** — mandatory, see below |
-| vCenter | any version with the vSphere Automation REST API (verified against **8.0.2**); several may be configured |
+| vCenter | any version with the vSphere Automation REST API; several may be configured |
 | Virtual Lab | at least one **advanced** lab (single-host, or multi-host with a VLAN ID reserved for each isolated network), already configured in the Veeam console; its networks are rewritten for each machine (see Dynamic networks) |
 | Runs on | the VBR server, or a host with the VBR console installed — **enforced by Setup**, see below |
 
